@@ -1,0 +1,8 @@
+{
+  "name": "Toni & Guy Kadubeesanahalli",
+  "description": "Modern hair salon website clone for Toni & Guy Kadubeesanahalli featuring services, gallery, and contact information.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}
