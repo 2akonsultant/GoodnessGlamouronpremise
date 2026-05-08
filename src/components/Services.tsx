@@ -1,67 +1,91 @@
 import { motion } from "motion/react";
 import { SALON_DATA } from "@/src/data";
-import { Card, CardContent } from "@/components/ui/card";
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 bg-zinc-50 overflow-hidden">
+    <section id="services" className="py-24 bg-[#f0fff4] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
+        {/* Main Heading */}
+        <div className="text-center mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-zinc-400 text-sm font-bold tracking-[0.3em] uppercase mb-4"
+            className="text-4xl md:text-5xl font-bold text-zinc-900 tracking-tight mb-4 uppercase"
           >
-            Our Expertise
+            OUR SERVICES
           </motion.h2>
           <motion.h3 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-black text-zinc-900 tracking-tight flex flex-col gap-2"
+            className="text-2xl md:text-3xl font-medium text-zinc-800"
           >
-            Premier Salon Services 
-            <span className="text-xl md:text-2xl font-medium text-zinc-400">Crafted for Excellence</span>
+            Hair Services
           </motion.h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {SALON_DATA.services.map((service, index) => (
+        {/* Row 1: Hair Services with Images */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+          {(SALON_DATA as any).services.map((service: any, index: number) => (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
+              className="group"
             >
-              <Card className="rounded-none border-none group overflow-hidden bg-white shadow-xl hover:shadow-2xl transition-all duration-500">
-                <div className="aspect-[3/4] overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <CardContent className="p-8">
-                  <h4 className="text-xl font-bold text-zinc-900 mb-2 uppercase tracking-tighter">
-                    {service.title}
-                  </h4>
-                  <p className="text-zinc-500 text-sm leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-                  <div className="flex justify-between items-center border-t border-zinc-100 pt-6">
-                    <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">
-                      Price
-                    </span>
-                    <span className="text-sm font-black text-zinc-900">
-                      {service.price}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="aspect-[4/3] overflow-hidden mb-6 shadow-lg rounded-sm border-4 border-white">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <h4 className="text-xl font-bold text-zinc-900 text-center uppercase tracking-tight">
+                {service.title}
+              </h4>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Heading: Skin Services */}
+        <div className="text-center mb-16">
+          <motion.h3 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-2xl md:text-3xl font-medium text-zinc-800"
+          >
+            Skin Services
+          </motion.h3>
+        </div>
+
+        {/* Row 2: Skin Services with Images */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {(SALON_DATA as any).skinServices.map((service: any, index: number) => (
+            <motion.div
+              key={service.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="group"
+            >
+              <div className="aspect-[4/3] overflow-hidden mb-6 shadow-lg rounded-sm border-4 border-white">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <h4 className="text-xl font-bold text-zinc-900 text-center uppercase tracking-tight">
+                {service.title}
+              </h4>
             </motion.div>
           ))}
         </div>

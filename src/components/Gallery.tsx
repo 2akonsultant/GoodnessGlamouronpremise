@@ -24,11 +24,11 @@ export default function Gallery() {
             viewport={{ once: true }}
             className="text-zinc-400 max-w-md text-right hidden md:block"
           >
-            A curated collection of our recent hair transformations and editorial styles from the Kadubeesanahalli studio.
+            A curated collection of our recent hair transformations and editorial styles from our premium studio.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {SALON_DATA.gallery.map((img, index) => (
             <motion.div
               key={index}

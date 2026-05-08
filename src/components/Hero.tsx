@@ -1,45 +1,46 @@
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 
-export default function Hero() {
+export default function Hero({ onBookClick }: { onBookClick: () => void }) {
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
-      <div className="absolute inset-0 z-0">
+    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 z-0 text-white">
         <img
-          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1920"
-          alt="Salon Hero"
-          className="w-full h-full object-cover filter brightness-50"
+          src="https://lahairdesign.ca/wp-content/uploads/sites/12/2021/10/LAHairDesign-49.jpg"
+          alt="Luxury Salon Interior"
+          className="w-full h-full object-cover"
           referrerPolicy="no-referrer"
         />
+        <div className="absolute inset-0 bg-black/40" />
       </div>
       
-      <div className="relative z-10 text-center px-4 max-w-4xl">
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 1 }}
         >
-          <h2 className="text-zinc-300 text-sm md:text-base font-medium tracking-[0.5em] uppercase mb-6">
-            Redefine Your Look. Elevate Your Style.
-          </h2>
-          <h1 className="text-4xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter leading-[0.9] mb-8 uppercase">
-            Luxury Hairdressing <br /> 
-            <span className="text-zinc-400">Simplified.</span>
+          <h1 className="text-4xl md:text-5xl lg:text-[72px] font-black text-white tracking-tight leading-[1] mb-8 uppercase drop-shadow-lg">
+            Redefine Your <br />
+            Glamour In Style.
           </h1>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12">
-            <Button className="rounded-none h-14 px-10 bg-white text-zinc-900 hover:bg-zinc-200 tracking-[0.2em] text-xs font-bold uppercase transition-all duration-300 transform hover:scale-105">
-              Explore Services
-            </Button>
-            <Button variant="outline" className="rounded-none h-14 px-10 border-white text-white hover:bg-white hover:text-zinc-900 tracking-[0.2em] text-xs font-bold uppercase transition-all duration-300">
-              Book Appointment
-            </Button>
-          </div>
+          
+          <p className="text-sm md:text-base text-white/80 max-w-xl mx-auto mb-10 tracking-[0.1em] font-medium uppercase">
+            Professional hair, beauty & grooming services by specialists in Bengaluru.
+          </p>
+
+          <Button 
+            onClick={onBookClick}
+            className="rounded-lg h-14 px-12 bg-black text-white hover:bg-zinc-800 tracking-widest text-xs font-bold uppercase border border-white/20 transition-all transform hover:scale-105"
+          >
+            Book Appointment
+          </Button>
         </motion.div>
       </div>
 
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-white/50 text-[10px] tracking-widest uppercase">
-        <div className="w-[1px] h-20 bg-gradient-to-b from-transparent to-white/50 animate-pulse" />
-        Scroll to Explore
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-white/30 text-[10px] font-bold tracking-[0.4em] uppercase">
+        <div className="w-[1px] h-12 bg-gradient-to-b from-transparent to-white/30" />
+        Scroll
       </div>
     </section>
   );

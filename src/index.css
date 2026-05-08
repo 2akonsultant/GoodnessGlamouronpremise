@@ -5,6 +5,11 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
   --font-heading: var(--font-serif);
+  
+  --color-brand-primary: #c2a07c; /* Champagne/Tan */
+  --color-brand-secondary: #e5d5c5; /* Off-white / Cream */
+  --color-brand-accent: #8e735b; /* Muted Brown */
+  --color-brand-bg: #1a1a1a; /* Dark background */
 }
 
 @layer base {
@@ -14,17 +19,25 @@
   }
   
   body {
-    @apply bg-background text-zinc-900 antialiased;
+    @apply bg-white text-zinc-900 antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-black tracking-tighter;
+    @apply font-black tracking-tight;
   }
 }
 
 @layer utilities {
-  .tracking-tighter {
-    letter-spacing: -0.05em;
+  .text-brand {
+    color: var(--color-brand-primary);
+  }
+  .bg-brand {
+    background-color: var(--color-brand-primary);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
 

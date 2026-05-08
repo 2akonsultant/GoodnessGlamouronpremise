@@ -11,16 +11,27 @@ import About from "./components/About";
 import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Offers from "./components/Offers";
+import CallToAction from "./components/CallToAction";
+import BookingPopup from "./components/BookingPopup";
+import WhatsAppButton from "./components/WhatsAppButton";
+import { useState, useEffect } from "react";
 
 export default function App() {
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+
   return (
-    <div className="min-h-screen bg-white font-sans selection:bg-zinc-900 selection:text-white">
-      <Header />
+    <div className="min-h-screen bg-white font-sans selection:bg-brand-primary selection:text-white">
+      <Header onBookClick={() => setIsBookingOpen(true)} />
+      <BookingPopup isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
+      <WhatsAppButton />
       <main>
-        <Hero />
+        <Hero onBookClick={() => setIsBookingOpen(true)} />
         <About />
+        <Offers onBookClick={() => setIsBookingOpen(true)} />
         <Services />
         <Gallery />
+        <CallToAction onBookClick={() => setIsBookingOpen(true)} />
         <Testimonials />
         <Contact />
       </main>
